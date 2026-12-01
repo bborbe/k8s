@@ -138,6 +138,73 @@ var _ = Describe("Deployment Deployer", func() {
 			})
 		})
 
+		Context("when the live replica count is 0 and the desired count is 1", func() {
+			BeforeEach(func() {
+				existingDeployment := deployment.DeepCopy()
+				existingDeployment.ResourceVersion = "123"
+				existingDeployment.Spec.Replicas = &[]int32{0}[0]
+				deploymentInterface.GetReturns(existingDeployment, nil)
+				deploymentInterface.UpdateReturns(existingDeployment, nil)
+			})
+
+			It("preserves the live scale-to-zero", func() {
+				Expect(deploymentInterface.GetCallCount()).To(Equal(1))
+				Expect(deploymentInterface.UpdateCallCount()).To(Equal(1))
+				_, updatedDeployment, _ := deploymentInterface.UpdateArgsForCall(0)
+				Expect(*updatedDeployment.Spec.Replicas).To(Equal(int32(0)))
+			})
+		})
+
+		Context("when the live replica count is 0 and the desired count is 0", func() {
+			BeforeEach(func() {
+				existingDeployment := deployment.DeepCopy()
+				existingDeployment.ResourceVersion = "123"
+				existingDeployment.Spec.Replicas = &[]int32{0}[0]
+				deployment.Spec.Replicas = &[]int32{0}[0]
+				deploymentInterface.GetReturns(existingDeployment, nil)
+				deploymentInterface.UpdateReturns(existingDeployment, nil)
+			})
+
+			It("keeps replicas at 0", func() {
+				Expect(deploymentInterface.GetCallCount()).To(Equal(1))
+				Expect(deploymentInterface.UpdateCallCount()).To(Equal(1))
+				_, updatedDeployment, _ := deploymentInterface.UpdateArgsForCall(0)
+				Expect(*updatedDeployment.Spec.Replicas).To(Equal(int32(0)))
+			})
+		})
+
+		Context("when the live replica count is 5 and the desired count is 1", func() {
+			BeforeEach(func() {
+				existingDeployment := deployment.DeepCopy()
+				existingDeployment.ResourceVersion = "123"
+				existingDeployment.Spec.Replicas = &[]int32{5}[0]
+				deploymentInterface.GetReturns(existingDeployment, nil)
+				deploymentInterface.UpdateReturns(existingDeployment, nil)
+			})
+
+			It("reconciles to the desired count", func() {
+				Expect(deploymentInterface.GetCallCount()).To(Equal(1))
+				Expect(deploymentInterface.UpdateCallCount()).To(Equal(1))
+				_, updatedDeployment, _ := deploymentInterface.UpdateArgsForCall(0)
+				Expect(*updatedDeployment.Spec.Replicas).To(Equal(int32(1)))
+			})
+		})
+
+		Context("when the live object has a ResourceVersion", func() {
+			BeforeEach(func() {
+				existingDeployment := deployment.DeepCopy()
+				existingDeployment.ResourceVersion = "123"
+				deploymentInterface.GetReturns(existingDeployment, nil)
+				deploymentInterface.UpdateReturns(existingDeployment, nil)
+			})
+
+			It("carries the live ResourceVersion onto the update", func() {
+				Expect(deploymentInterface.UpdateCallCount()).To(Equal(1))
+				_, updatedDeployment, _ := deploymentInterface.UpdateArgsForCall(0)
+				Expect(updatedDeployment.ResourceVersion).To(Equal("123"))
+			})
+		})
+
 		Context("when Get returns an unexpected error", func() {
 			BeforeEach(func() {
 				deploymentInterface.GetReturns(nil, errors.New("unexpected error"))

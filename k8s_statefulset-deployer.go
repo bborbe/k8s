@@ -59,7 +59,13 @@ func (s *statefulSetDeployer) Deploy(ctx context.Context, statefulSet appsv1.Sta
 		livePodTemplateAnnotations,
 		statefulSet.Spec.Template.Annotations,
 	)
-	existing.Spec.Replicas = statefulSet.Spec.Replicas
+	// Preserve an operator's scale-to-zero: keep the live replicas when the live
+	// count is a non-nil 0 and the desired count is non-nil and greater than 0.
+	// In every other case the desired count wins.
+	if existing.Spec.Replicas == nil || *existing.Spec.Replicas != 0 ||
+		statefulSet.Spec.Replicas == nil || *statefulSet.Spec.Replicas == 0 {
+		existing.Spec.Replicas = statefulSet.Spec.Replicas
+	}
 	existing.Spec.UpdateStrategy = statefulSet.Spec.UpdateStrategy
 	existing.Spec.RevisionHistoryLimit = statefulSet.Spec.RevisionHistoryLimit
 	existing.Spec.MinReadySeconds = statefulSet.Spec.MinReadySeconds
