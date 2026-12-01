@@ -39,7 +39,7 @@ type deploymentDeployer struct {
 // Deploy creates or updates a Deployment in the Kubernetes cluster.
 // If the Deployment exists, it will be updated; otherwise, it will be created.
 func (s *deploymentDeployer) Deploy(ctx context.Context, deployment appsv1.Deployment) error {
-	_, err := s.clientset.AppsV1().
+	existing, err := s.clientset.AppsV1().
 		Deployments(deployment.Namespace).
 		Get(ctx, deployment.Name, metav1.GetOptions{})
 	if err != nil {
@@ -52,6 +52,14 @@ func (s *deploymentDeployer) Deploy(ctx context.Context, deployment appsv1.Deplo
 		glog.V(3).Infof("deployment %s created successful", deployment.Name)
 		return nil
 	}
+	// Preserve an operator's scale-to-zero: keep the live replicas when the live
+	// count is a non-nil 0 and the desired count is non-nil and greater than 0.
+	if existing.Spec.Replicas != nil && *existing.Spec.Replicas == 0 &&
+		deployment.Spec.Replicas != nil && *deployment.Spec.Replicas > 0 {
+		deployment.Spec.Replicas = existing.Spec.Replicas
+	}
+	// Match mergeService/mergeConfigMap: an Update must carry the live ResourceVersion.
+	deployment.ResourceVersion = existing.ResourceVersion
 	_, err = s.clientset.AppsV1().
 		Deployments(deployment.Namespace).
 		Update(ctx, &deployment, metav1.UpdateOptions{})

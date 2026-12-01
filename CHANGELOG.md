@@ -8,6 +8,11 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
+## Unreleased
+
+- fix: StatefulSet and Deployment deployers preserve a live `spec.replicas: 0` when the desired count is non-zero, so an operator's scale-to-zero is not reverted on the next reconcile. Accepted trade-off: a controller can no longer raise a child from `0` to a non-zero desired count; the operator scales it back or recreates it.
+- fix: the Deployment deployer's update now carries the live object's `resourceVersion`, matching the Service and ConfigMap deployers, so the API server accepts the update.
+
 ## v1.16.2
 
 - chore: remove orphaned section comments left in `.trivyignore` by the stale-ignore sweep

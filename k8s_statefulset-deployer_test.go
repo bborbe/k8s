@@ -175,6 +175,41 @@ var _ = Describe("StatefulSet Deployer", func() {
 			})
 		})
 
+		Context("when the live replica count is 0 and the desired count is 3", func() {
+			BeforeEach(func() {
+				existingStatefulSet := statefulSet.DeepCopy()
+				existingStatefulSet.ResourceVersion = "123"
+				existingStatefulSet.Spec.Replicas = &[]int32{0}[0]
+				statefulSetInterface.GetReturns(existingStatefulSet, nil)
+				statefulSetInterface.UpdateReturns(existingStatefulSet, nil)
+			})
+
+			It("preserves the live scale-to-zero", func() {
+				Expect(statefulSetInterface.GetCallCount()).To(Equal(1))
+				Expect(statefulSetInterface.UpdateCallCount()).To(Equal(1))
+				_, updatedStatefulSet, _ := statefulSetInterface.UpdateArgsForCall(0)
+				Expect(*updatedStatefulSet.Spec.Replicas).To(Equal(int32(0)))
+			})
+		})
+
+		Context("when the live replica count is 0 and the desired count is 0", func() {
+			BeforeEach(func() {
+				existingStatefulSet := statefulSet.DeepCopy()
+				existingStatefulSet.ResourceVersion = "123"
+				existingStatefulSet.Spec.Replicas = &[]int32{0}[0]
+				statefulSet.Spec.Replicas = &[]int32{0}[0]
+				statefulSetInterface.GetReturns(existingStatefulSet, nil)
+				statefulSetInterface.UpdateReturns(existingStatefulSet, nil)
+			})
+
+			It("keeps replicas at 0", func() {
+				Expect(statefulSetInterface.GetCallCount()).To(Equal(1))
+				Expect(statefulSetInterface.UpdateCallCount()).To(Equal(1))
+				_, updatedStatefulSet, _ := statefulSetInterface.UpdateArgsForCall(0)
+				Expect(*updatedStatefulSet.Spec.Replicas).To(Equal(int32(0)))
+			})
+		})
+
 		Context("when statefulSet exists with different volume claim templates", func() {
 			BeforeEach(func() {
 				existingStatefulSet := statefulSet
