@@ -8,6 +8,13 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
+## v1.17.3
+
+- update k8s.io dependencies to v0.37.4
+- update bborbe/collection, errors, time, validation libraries
+- update ginkgo to v2.36.0 and golang.org/x/net to v0.64.0
+- exclude sigs.k8s.io/structured-merge-diff/v7 v7.0.0
+
 ## v1.17.2
 
 - chore: update Go to 1.27.5 and github.com/bborbe/collection to v1.21.10, github.com/bborbe/errors to v1.7.2, github.com/bborbe/time to v1.27.31, github.com/bborbe/validation to v1.5.13, github.com/onsi/ginkgo/v2 to v2.35.0, github.com/onsi/gomega to v1.45.0
