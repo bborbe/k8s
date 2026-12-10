@@ -8,7 +8,7 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
-## Unreleased
+## v1.17.3
 
 - chore: update k8s.io dependencies to v0.37.4
 - chore: update bborbe/collection to v1.21.12, errors to v1.7.3, time to v1.27.32, validation to v1.5.14
