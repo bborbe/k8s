@@ -8,16 +8,12 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
-## v1.17.4
+## Unreleased
 
-- chore: update golang.org/x/net to v0.65.0 (with x/sys, x/term, x/text) for the CVE fix
-
-## v1.17.3
-
-- update k8s.io dependencies to v0.37.4
-- update bborbe/collection, errors, time, validation libraries
-- update ginkgo to v2.36.0 and golang.org/x/net to v0.64.0
-- exclude sigs.k8s.io/structured-merge-diff/v7 v7.0.0
+- chore: update k8s.io dependencies to v0.37.4
+- chore: update bborbe/collection to v1.21.12, errors to v1.7.3, time to v1.27.32, validation to v1.5.14
+- chore: update ginkgo to v2.36.0 and golang.org/x/net to v0.65.0 (with x/sys, x/term, x/text) for the CVE fix
+- chore: exclude sigs.k8s.io/structured-merge-diff/v7 v7.0.0
 
 ## v1.17.2
 
