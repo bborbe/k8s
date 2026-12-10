@@ -8,6 +8,10 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
+## v1.17.4
+
+- chore: update golang.org/x/net to v0.65.0 (with x/sys, x/term, x/text) for the CVE fix
+
 ## v1.17.3
 
 - update k8s.io dependencies to v0.37.4
