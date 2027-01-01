@@ -8,7 +8,7 @@ import (
 	"fmt"
 
 	"github.com/golang/glog"
-	apiextensionsClient "k8s.io/apiextensions-apiserver/pkg/client/clientset/clientset"
+	apiextensionsClient "k8s.io/apiextensions-api/pkg/client/clientset/clientset"
 	k8s_kubernetes "k8s.io/client-go/kubernetes"
 	k8s_rest "k8s.io/client-go/rest"
 	k8s_clientcmd "k8s.io/client-go/tools/clientcmd"

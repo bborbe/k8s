@@ -101,6 +101,21 @@ type K8sPodInterface struct {
 	deleteCollectionReturnsOnCall map[int]struct {
 		result1 error
 	}
+	DeleteWithResultStub        func(context.Context, string, v1b.DeleteOptions) (v1b.APIResult, error)
+	deleteWithResultMutex       sync.RWMutex
+	deleteWithResultArgsForCall []struct {
+		arg1 context.Context
+		arg2 string
+		arg3 v1b.DeleteOptions
+	}
+	deleteWithResultReturns struct {
+		result1 v1b.APIResult
+		result2 error
+	}
+	deleteWithResultReturnsOnCall map[int]struct {
+		result1 v1b.APIResult
+		result2 error
+	}
 	EvictStub        func(context.Context, *v1beta1.Eviction) error
 	evictMutex       sync.RWMutex
 	evictArgsForCall []struct {
@@ -223,6 +238,22 @@ type K8sPodInterface struct {
 		result2 error
 	}
 	updateReturnsOnCall map[int]struct {
+		result1 *v1.Pod
+		result2 error
+	}
+	UpdateDynamicStub        func(context.Context, string, *v1.Pod, v1b.UpdateOptions) (*v1.Pod, error)
+	updateDynamicMutex       sync.RWMutex
+	updateDynamicArgsForCall []struct {
+		arg1 context.Context
+		arg2 string
+		arg3 *v1.Pod
+		arg4 v1b.UpdateOptions
+	}
+	updateDynamicReturns struct {
+		result1 *v1.Pod
+		result2 error
+	}
+	updateDynamicReturnsOnCall map[int]struct {
 		result1 *v1.Pod
 		result2 error
 	}
@@ -676,6 +707,72 @@ func (fake *K8sPodInterface) DeleteCollectionReturnsOnCall(i int, result1 error)
 	fake.deleteCollectionReturnsOnCall[i] = struct {
 		result1 error
 	}{result1}
+}
+
+func (fake *K8sPodInterface) DeleteWithResult(arg1 context.Context, arg2 string, arg3 v1b.DeleteOptions) (v1b.APIResult, error) {
+	fake.deleteWithResultMutex.Lock()
+	ret, specificReturn := fake.deleteWithResultReturnsOnCall[len(fake.deleteWithResultArgsForCall)]
+	fake.deleteWithResultArgsForCall = append(fake.deleteWithResultArgsForCall, struct {
+		arg1 context.Context
+		arg2 string
+		arg3 v1b.DeleteOptions
+	}{arg1, arg2, arg3})
+	stub := fake.DeleteWithResultStub
+	fakeReturns := fake.deleteWithResultReturns
+	fake.recordInvocation("DeleteWithResult", []interface{}{arg1, arg2, arg3})
+	fake.deleteWithResultMutex.Unlock()
+	if stub != nil {
+		return stub(arg1, arg2, arg3)
+	}
+	if specificReturn {
+		return ret.result1, ret.result2
+	}
+	return fakeReturns.result1, fakeReturns.result2
+}
+
+func (fake *K8sPodInterface) DeleteWithResultCallCount() int {
+	fake.deleteWithResultMutex.RLock()
+	defer fake.deleteWithResultMutex.RUnlock()
+	return len(fake.deleteWithResultArgsForCall)
+}
+
+func (fake *K8sPodInterface) DeleteWithResultCalls(stub func(context.Context, string, v1b.DeleteOptions) (v1b.APIResult, error)) {
+	fake.deleteWithResultMutex.Lock()
+	defer fake.deleteWithResultMutex.Unlock()
+	fake.DeleteWithResultStub = stub
+}
+
+func (fake *K8sPodInterface) DeleteWithResultArgsForCall(i int) (context.Context, string, v1b.DeleteOptions) {
+	fake.deleteWithResultMutex.RLock()
+	defer fake.deleteWithResultMutex.RUnlock()
+	argsForCall := fake.deleteWithResultArgsForCall[i]
+	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
+}
+
+func (fake *K8sPodInterface) DeleteWithResultReturns(result1 v1b.APIResult, result2 error) {
+	fake.deleteWithResultMutex.Lock()
+	defer fake.deleteWithResultMutex.Unlock()
+	fake.DeleteWithResultStub = nil
+	fake.deleteWithResultReturns = struct {
+		result1 v1b.APIResult
+		result2 error
+	}{result1, result2}
+}
+
+func (fake *K8sPodInterface) DeleteWithResultReturnsOnCall(i int, result1 v1b.APIResult, result2 error) {
+	fake.deleteWithResultMutex.Lock()
+	defer fake.deleteWithResultMutex.Unlock()
+	fake.DeleteWithResultStub = nil
+	if fake.deleteWithResultReturnsOnCall == nil {
+		fake.deleteWithResultReturnsOnCall = make(map[int]struct {
+			result1 v1b.APIResult
+			result2 error
+		})
+	}
+	fake.deleteWithResultReturnsOnCall[i] = struct {
+		result1 v1b.APIResult
+		result2 error
+	}{result1, result2}
 }
 
 func (fake *K8sPodInterface) Evict(arg1 context.Context, arg2 *v1beta1.Eviction) error {
@@ -1257,6 +1354,73 @@ func (fake *K8sPodInterface) UpdateReturnsOnCall(i int, result1 *v1.Pod, result2
 		})
 	}
 	fake.updateReturnsOnCall[i] = struct {
+		result1 *v1.Pod
+		result2 error
+	}{result1, result2}
+}
+
+func (fake *K8sPodInterface) UpdateDynamic(arg1 context.Context, arg2 string, arg3 *v1.Pod, arg4 v1b.UpdateOptions) (*v1.Pod, error) {
+	fake.updateDynamicMutex.Lock()
+	ret, specificReturn := fake.updateDynamicReturnsOnCall[len(fake.updateDynamicArgsForCall)]
+	fake.updateDynamicArgsForCall = append(fake.updateDynamicArgsForCall, struct {
+		arg1 context.Context
+		arg2 string
+		arg3 *v1.Pod
+		arg4 v1b.UpdateOptions
+	}{arg1, arg2, arg3, arg4})
+	stub := fake.UpdateDynamicStub
+	fakeReturns := fake.updateDynamicReturns
+	fake.recordInvocation("UpdateDynamic", []interface{}{arg1, arg2, arg3, arg4})
+	fake.updateDynamicMutex.Unlock()
+	if stub != nil {
+		return stub(arg1, arg2, arg3, arg4)
+	}
+	if specificReturn {
+		return ret.result1, ret.result2
+	}
+	return fakeReturns.result1, fakeReturns.result2
+}
+
+func (fake *K8sPodInterface) UpdateDynamicCallCount() int {
+	fake.updateDynamicMutex.RLock()
+	defer fake.updateDynamicMutex.RUnlock()
+	return len(fake.updateDynamicArgsForCall)
+}
+
+func (fake *K8sPodInterface) UpdateDynamicCalls(stub func(context.Context, string, *v1.Pod, v1b.UpdateOptions) (*v1.Pod, error)) {
+	fake.updateDynamicMutex.Lock()
+	defer fake.updateDynamicMutex.Unlock()
+	fake.UpdateDynamicStub = stub
+}
+
+func (fake *K8sPodInterface) UpdateDynamicArgsForCall(i int) (context.Context, string, *v1.Pod, v1b.UpdateOptions) {
+	fake.updateDynamicMutex.RLock()
+	defer fake.updateDynamicMutex.RUnlock()
+	argsForCall := fake.updateDynamicArgsForCall[i]
+	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4
+}
+
+func (fake *K8sPodInterface) UpdateDynamicReturns(result1 *v1.Pod, result2 error) {
+	fake.updateDynamicMutex.Lock()
+	defer fake.updateDynamicMutex.Unlock()
+	fake.UpdateDynamicStub = nil
+	fake.updateDynamicReturns = struct {
+		result1 *v1.Pod
+		result2 error
+	}{result1, result2}
+}
+
+func (fake *K8sPodInterface) UpdateDynamicReturnsOnCall(i int, result1 *v1.Pod, result2 error) {
+	fake.updateDynamicMutex.Lock()
+	defer fake.updateDynamicMutex.Unlock()
+	fake.UpdateDynamicStub = nil
+	if fake.updateDynamicReturnsOnCall == nil {
+		fake.updateDynamicReturnsOnCall = make(map[int]struct {
+			result1 *v1.Pod
+			result2 error
+		})
+	}
+	fake.updateDynamicReturnsOnCall[i] = struct {
 		result1 *v1.Pod
 		result2 error
 	}{result1, result2}
