@@ -5,8 +5,8 @@ import (
 	"sync"
 
 	"github.com/bborbe/k8s"
-	v1 "k8s.io/apiextensions-apiserver/pkg/client/clientset/clientset/typed/apiextensions/v1"
-	"k8s.io/apiextensions-apiserver/pkg/client/clientset/clientset/typed/apiextensions/v1beta1"
+	v1 "k8s.io/apiextensions-api/pkg/client/clientset/clientset/typed/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/client/clientset/clientset/typed/apiextensions/v1beta1"
 	"k8s.io/client-go/discovery"
 )
 

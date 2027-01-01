@@ -85,6 +85,21 @@ type K8sIngressInterface struct {
 	deleteCollectionReturnsOnCall map[int]struct {
 		result1 error
 	}
+	DeleteWithResultStub        func(context.Context, string, v1b.DeleteOptions) (v1b.APIResult, error)
+	deleteWithResultMutex       sync.RWMutex
+	deleteWithResultArgsForCall []struct {
+		arg1 context.Context
+		arg2 string
+		arg3 v1b.DeleteOptions
+	}
+	deleteWithResultReturns struct {
+		result1 v1b.APIResult
+		result2 error
+	}
+	deleteWithResultReturnsOnCall map[int]struct {
+		result1 v1b.APIResult
+		result2 error
+	}
 	GetStub        func(context.Context, string, v1b.GetOptions) (*v1.Ingress, error)
 	getMutex       sync.RWMutex
 	getArgsForCall []struct {
@@ -502,6 +517,72 @@ func (fake *K8sIngressInterface) DeleteCollectionReturnsOnCall(i int, result1 er
 	fake.deleteCollectionReturnsOnCall[i] = struct {
 		result1 error
 	}{result1}
+}
+
+func (fake *K8sIngressInterface) DeleteWithResult(arg1 context.Context, arg2 string, arg3 v1b.DeleteOptions) (v1b.APIResult, error) {
+	fake.deleteWithResultMutex.Lock()
+	ret, specificReturn := fake.deleteWithResultReturnsOnCall[len(fake.deleteWithResultArgsForCall)]
+	fake.deleteWithResultArgsForCall = append(fake.deleteWithResultArgsForCall, struct {
+		arg1 context.Context
+		arg2 string
+		arg3 v1b.DeleteOptions
+	}{arg1, arg2, arg3})
+	stub := fake.DeleteWithResultStub
+	fakeReturns := fake.deleteWithResultReturns
+	fake.recordInvocation("DeleteWithResult", []interface{}{arg1, arg2, arg3})
+	fake.deleteWithResultMutex.Unlock()
+	if stub != nil {
+		return stub(arg1, arg2, arg3)
+	}
+	if specificReturn {
+		return ret.result1, ret.result2
+	}
+	return fakeReturns.result1, fakeReturns.result2
+}
+
+func (fake *K8sIngressInterface) DeleteWithResultCallCount() int {
+	fake.deleteWithResultMutex.RLock()
+	defer fake.deleteWithResultMutex.RUnlock()
+	return len(fake.deleteWithResultArgsForCall)
+}
+
+func (fake *K8sIngressInterface) DeleteWithResultCalls(stub func(context.Context, string, v1b.DeleteOptions) (v1b.APIResult, error)) {
+	fake.deleteWithResultMutex.Lock()
+	defer fake.deleteWithResultMutex.Unlock()
+	fake.DeleteWithResultStub = stub
+}
+
+func (fake *K8sIngressInterface) DeleteWithResultArgsForCall(i int) (context.Context, string, v1b.DeleteOptions) {
+	fake.deleteWithResultMutex.RLock()
+	defer fake.deleteWithResultMutex.RUnlock()
+	argsForCall := fake.deleteWithResultArgsForCall[i]
+	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
+}
+
+func (fake *K8sIngressInterface) DeleteWithResultReturns(result1 v1b.APIResult, result2 error) {
+	fake.deleteWithResultMutex.Lock()
+	defer fake.deleteWithResultMutex.Unlock()
+	fake.DeleteWithResultStub = nil
+	fake.deleteWithResultReturns = struct {
+		result1 v1b.APIResult
+		result2 error
+	}{result1, result2}
+}
+
+func (fake *K8sIngressInterface) DeleteWithResultReturnsOnCall(i int, result1 v1b.APIResult, result2 error) {
+	fake.deleteWithResultMutex.Lock()
+	defer fake.deleteWithResultMutex.Unlock()
+	fake.DeleteWithResultStub = nil
+	if fake.deleteWithResultReturnsOnCall == nil {
+		fake.deleteWithResultReturnsOnCall = make(map[int]struct {
+			result1 v1b.APIResult
+			result2 error
+		})
+	}
+	fake.deleteWithResultReturnsOnCall[i] = struct {
+		result1 v1b.APIResult
+		result2 error
+	}{result1, result2}
 }
 
 func (fake *K8sIngressInterface) Get(arg1 context.Context, arg2 string, arg3 v1b.GetOptions) (*v1.Ingress, error) {

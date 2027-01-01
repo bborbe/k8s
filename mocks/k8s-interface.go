@@ -9,7 +9,7 @@ import (
 	v1 "k8s.io/client-go/kubernetes/typed/admissionregistration/v1"
 	"k8s.io/client-go/kubernetes/typed/admissionregistration/v1alpha1"
 	"k8s.io/client-go/kubernetes/typed/admissionregistration/v1beta1"
-	v1alpha1c "k8s.io/client-go/kubernetes/typed/apiserverinternal/v1alpha1"
+	v1alpha1d "k8s.io/client-go/kubernetes/typed/apiserverinternal/v1alpha1"
 	v1a "k8s.io/client-go/kubernetes/typed/apps/v1"
 	v1beta1a "k8s.io/client-go/kubernetes/typed/apps/v1beta1"
 	"k8s.io/client-go/kubernetes/typed/apps/v1beta2"
@@ -17,13 +17,14 @@ import (
 	v1alpha1a "k8s.io/client-go/kubernetes/typed/authentication/v1alpha1"
 	v1beta1b "k8s.io/client-go/kubernetes/typed/authentication/v1beta1"
 	v1c "k8s.io/client-go/kubernetes/typed/authorization/v1"
+	v1alpha1b "k8s.io/client-go/kubernetes/typed/authorization/v1alpha1"
 	v1beta1c "k8s.io/client-go/kubernetes/typed/authorization/v1beta1"
 	v1d "k8s.io/client-go/kubernetes/typed/autoscaling/v1"
 	v2 "k8s.io/client-go/kubernetes/typed/autoscaling/v2"
 	v1e "k8s.io/client-go/kubernetes/typed/batch/v1"
 	v1beta1d "k8s.io/client-go/kubernetes/typed/batch/v1beta1"
 	v1f "k8s.io/client-go/kubernetes/typed/certificates/v1"
-	v1alpha1b "k8s.io/client-go/kubernetes/typed/certificates/v1alpha1"
+	v1alpha1c "k8s.io/client-go/kubernetes/typed/certificates/v1alpha1"
 	v1beta1e "k8s.io/client-go/kubernetes/typed/certificates/v1beta1"
 	v1g "k8s.io/client-go/kubernetes/typed/coordination/v1"
 	"k8s.io/client-go/kubernetes/typed/coordination/v1alpha2"
@@ -38,16 +39,16 @@ import (
 	v1beta1j "k8s.io/client-go/kubernetes/typed/flowcontrol/v1beta1"
 	v1beta2a "k8s.io/client-go/kubernetes/typed/flowcontrol/v1beta2"
 	"k8s.io/client-go/kubernetes/typed/flowcontrol/v1beta3"
-	v1alpha1d "k8s.io/client-go/kubernetes/typed/lifecycle/v1alpha1"
+	v1alpha1e "k8s.io/client-go/kubernetes/typed/lifecycle/v1alpha1"
 	v1l "k8s.io/client-go/kubernetes/typed/networking/v1"
 	v1beta1k "k8s.io/client-go/kubernetes/typed/networking/v1beta1"
 	v1m "k8s.io/client-go/kubernetes/typed/node/v1"
-	v1alpha1e "k8s.io/client-go/kubernetes/typed/node/v1alpha1"
+	v1alpha1f "k8s.io/client-go/kubernetes/typed/node/v1alpha1"
 	v1beta1l "k8s.io/client-go/kubernetes/typed/node/v1beta1"
 	v1n "k8s.io/client-go/kubernetes/typed/policy/v1"
 	v1beta1m "k8s.io/client-go/kubernetes/typed/policy/v1beta1"
 	v1o "k8s.io/client-go/kubernetes/typed/rbac/v1"
-	v1alpha1f "k8s.io/client-go/kubernetes/typed/rbac/v1alpha1"
+	v1alpha1g "k8s.io/client-go/kubernetes/typed/rbac/v1alpha1"
 	v1beta1n "k8s.io/client-go/kubernetes/typed/rbac/v1beta1"
 	v1p "k8s.io/client-go/kubernetes/typed/resource/v1"
 	"k8s.io/client-go/kubernetes/typed/resource/v1alpha3"
@@ -57,7 +58,7 @@ import (
 	v1alpha3a "k8s.io/client-go/kubernetes/typed/scheduling/v1alpha3"
 	v1beta1p "k8s.io/client-go/kubernetes/typed/scheduling/v1beta1"
 	v1r "k8s.io/client-go/kubernetes/typed/storage/v1"
-	v1alpha1g "k8s.io/client-go/kubernetes/typed/storage/v1alpha1"
+	v1alpha1h "k8s.io/client-go/kubernetes/typed/storage/v1alpha1"
 	v1beta1q "k8s.io/client-go/kubernetes/typed/storage/v1beta1"
 	v1s "k8s.io/client-go/kubernetes/typed/storagemigration/v1"
 	v1beta1r "k8s.io/client-go/kubernetes/typed/storagemigration/v1beta1"
@@ -164,6 +165,16 @@ type K8sInterface struct {
 	authorizationV1ReturnsOnCall map[int]struct {
 		result1 v1c.AuthorizationV1Interface
 	}
+	AuthorizationV1alpha1Stub        func() v1alpha1b.AuthorizationV1alpha1Interface
+	authorizationV1alpha1Mutex       sync.RWMutex
+	authorizationV1alpha1ArgsForCall []struct {
+	}
+	authorizationV1alpha1Returns struct {
+		result1 v1alpha1b.AuthorizationV1alpha1Interface
+	}
+	authorizationV1alpha1ReturnsOnCall map[int]struct {
+		result1 v1alpha1b.AuthorizationV1alpha1Interface
+	}
 	AuthorizationV1beta1Stub        func() v1beta1c.AuthorizationV1beta1Interface
 	authorizationV1beta1Mutex       sync.RWMutex
 	authorizationV1beta1ArgsForCall []struct {
@@ -224,15 +235,15 @@ type K8sInterface struct {
 	certificatesV1ReturnsOnCall map[int]struct {
 		result1 v1f.CertificatesV1Interface
 	}
-	CertificatesV1alpha1Stub        func() v1alpha1b.CertificatesV1alpha1Interface
+	CertificatesV1alpha1Stub        func() v1alpha1c.CertificatesV1alpha1Interface
 	certificatesV1alpha1Mutex       sync.RWMutex
 	certificatesV1alpha1ArgsForCall []struct {
 	}
 	certificatesV1alpha1Returns struct {
-		result1 v1alpha1b.CertificatesV1alpha1Interface
+		result1 v1alpha1c.CertificatesV1alpha1Interface
 	}
 	certificatesV1alpha1ReturnsOnCall map[int]struct {
-		result1 v1alpha1b.CertificatesV1alpha1Interface
+		result1 v1alpha1c.CertificatesV1alpha1Interface
 	}
 	CertificatesV1beta1Stub        func() v1beta1e.CertificatesV1beta1Interface
 	certificatesV1beta1Mutex       sync.RWMutex
@@ -384,25 +395,25 @@ type K8sInterface struct {
 	flowcontrolV1beta3ReturnsOnCall map[int]struct {
 		result1 v1beta3.FlowcontrolV1beta3Interface
 	}
-	InternalV1alpha1Stub        func() v1alpha1c.InternalV1alpha1Interface
+	InternalV1alpha1Stub        func() v1alpha1d.InternalV1alpha1Interface
 	internalV1alpha1Mutex       sync.RWMutex
 	internalV1alpha1ArgsForCall []struct {
 	}
 	internalV1alpha1Returns struct {
-		result1 v1alpha1c.InternalV1alpha1Interface
+		result1 v1alpha1d.InternalV1alpha1Interface
 	}
 	internalV1alpha1ReturnsOnCall map[int]struct {
-		result1 v1alpha1c.InternalV1alpha1Interface
+		result1 v1alpha1d.InternalV1alpha1Interface
 	}
-	LifecycleV1alpha1Stub        func() v1alpha1d.LifecycleV1alpha1Interface
+	LifecycleV1alpha1Stub        func() v1alpha1e.LifecycleV1alpha1Interface
 	lifecycleV1alpha1Mutex       sync.RWMutex
 	lifecycleV1alpha1ArgsForCall []struct {
 	}
 	lifecycleV1alpha1Returns struct {
-		result1 v1alpha1d.LifecycleV1alpha1Interface
+		result1 v1alpha1e.LifecycleV1alpha1Interface
 	}
 	lifecycleV1alpha1ReturnsOnCall map[int]struct {
-		result1 v1alpha1d.LifecycleV1alpha1Interface
+		result1 v1alpha1e.LifecycleV1alpha1Interface
 	}
 	NetworkingV1Stub        func() v1l.NetworkingV1Interface
 	networkingV1Mutex       sync.RWMutex
@@ -434,15 +445,15 @@ type K8sInterface struct {
 	nodeV1ReturnsOnCall map[int]struct {
 		result1 v1m.NodeV1Interface
 	}
-	NodeV1alpha1Stub        func() v1alpha1e.NodeV1alpha1Interface
+	NodeV1alpha1Stub        func() v1alpha1f.NodeV1alpha1Interface
 	nodeV1alpha1Mutex       sync.RWMutex
 	nodeV1alpha1ArgsForCall []struct {
 	}
 	nodeV1alpha1Returns struct {
-		result1 v1alpha1e.NodeV1alpha1Interface
+		result1 v1alpha1f.NodeV1alpha1Interface
 	}
 	nodeV1alpha1ReturnsOnCall map[int]struct {
-		result1 v1alpha1e.NodeV1alpha1Interface
+		result1 v1alpha1f.NodeV1alpha1Interface
 	}
 	NodeV1beta1Stub        func() v1beta1l.NodeV1beta1Interface
 	nodeV1beta1Mutex       sync.RWMutex
@@ -484,15 +495,15 @@ type K8sInterface struct {
 	rbacV1ReturnsOnCall map[int]struct {
 		result1 v1o.RbacV1Interface
 	}
-	RbacV1alpha1Stub        func() v1alpha1f.RbacV1alpha1Interface
+	RbacV1alpha1Stub        func() v1alpha1g.RbacV1alpha1Interface
 	rbacV1alpha1Mutex       sync.RWMutex
 	rbacV1alpha1ArgsForCall []struct {
 	}
 	rbacV1alpha1Returns struct {
-		result1 v1alpha1f.RbacV1alpha1Interface
+		result1 v1alpha1g.RbacV1alpha1Interface
 	}
 	rbacV1alpha1ReturnsOnCall map[int]struct {
-		result1 v1alpha1f.RbacV1alpha1Interface
+		result1 v1alpha1g.RbacV1alpha1Interface
 	}
 	RbacV1beta1Stub        func() v1beta1n.RbacV1beta1Interface
 	rbacV1beta1Mutex       sync.RWMutex
@@ -584,15 +595,15 @@ type K8sInterface struct {
 	storageV1ReturnsOnCall map[int]struct {
 		result1 v1r.StorageV1Interface
 	}
-	StorageV1alpha1Stub        func() v1alpha1g.StorageV1alpha1Interface
+	StorageV1alpha1Stub        func() v1alpha1h.StorageV1alpha1Interface
 	storageV1alpha1Mutex       sync.RWMutex
 	storageV1alpha1ArgsForCall []struct {
 	}
 	storageV1alpha1Returns struct {
-		result1 v1alpha1g.StorageV1alpha1Interface
+		result1 v1alpha1h.StorageV1alpha1Interface
 	}
 	storageV1alpha1ReturnsOnCall map[int]struct {
-		result1 v1alpha1g.StorageV1alpha1Interface
+		result1 v1alpha1h.StorageV1alpha1Interface
 	}
 	StorageV1beta1Stub        func() v1beta1q.StorageV1beta1Interface
 	storageV1beta1Mutex       sync.RWMutex
@@ -1158,6 +1169,59 @@ func (fake *K8sInterface) AuthorizationV1ReturnsOnCall(i int, result1 v1c.Author
 	}{result1}
 }
 
+func (fake *K8sInterface) AuthorizationV1alpha1() v1alpha1b.AuthorizationV1alpha1Interface {
+	fake.authorizationV1alpha1Mutex.Lock()
+	ret, specificReturn := fake.authorizationV1alpha1ReturnsOnCall[len(fake.authorizationV1alpha1ArgsForCall)]
+	fake.authorizationV1alpha1ArgsForCall = append(fake.authorizationV1alpha1ArgsForCall, struct {
+	}{})
+	stub := fake.AuthorizationV1alpha1Stub
+	fakeReturns := fake.authorizationV1alpha1Returns
+	fake.recordInvocation("AuthorizationV1alpha1", []interface{}{})
+	fake.authorizationV1alpha1Mutex.Unlock()
+	if stub != nil {
+		return stub()
+	}
+	if specificReturn {
+		return ret.result1
+	}
+	return fakeReturns.result1
+}
+
+func (fake *K8sInterface) AuthorizationV1alpha1CallCount() int {
+	fake.authorizationV1alpha1Mutex.RLock()
+	defer fake.authorizationV1alpha1Mutex.RUnlock()
+	return len(fake.authorizationV1alpha1ArgsForCall)
+}
+
+func (fake *K8sInterface) AuthorizationV1alpha1Calls(stub func() v1alpha1b.AuthorizationV1alpha1Interface) {
+	fake.authorizationV1alpha1Mutex.Lock()
+	defer fake.authorizationV1alpha1Mutex.Unlock()
+	fake.AuthorizationV1alpha1Stub = stub
+}
+
+func (fake *K8sInterface) AuthorizationV1alpha1Returns(result1 v1alpha1b.AuthorizationV1alpha1Interface) {
+	fake.authorizationV1alpha1Mutex.Lock()
+	defer fake.authorizationV1alpha1Mutex.Unlock()
+	fake.AuthorizationV1alpha1Stub = nil
+	fake.authorizationV1alpha1Returns = struct {
+		result1 v1alpha1b.AuthorizationV1alpha1Interface
+	}{result1}
+}
+
+func (fake *K8sInterface) AuthorizationV1alpha1ReturnsOnCall(i int, result1 v1alpha1b.AuthorizationV1alpha1Interface) {
+	fake.authorizationV1alpha1Mutex.Lock()
+	defer fake.authorizationV1alpha1Mutex.Unlock()
+	fake.AuthorizationV1alpha1Stub = nil
+	if fake.authorizationV1alpha1ReturnsOnCall == nil {
+		fake.authorizationV1alpha1ReturnsOnCall = make(map[int]struct {
+			result1 v1alpha1b.AuthorizationV1alpha1Interface
+		})
+	}
+	fake.authorizationV1alpha1ReturnsOnCall[i] = struct {
+		result1 v1alpha1b.AuthorizationV1alpha1Interface
+	}{result1}
+}
+
 func (fake *K8sInterface) AuthorizationV1beta1() v1beta1c.AuthorizationV1beta1Interface {
 	fake.authorizationV1beta1Mutex.Lock()
 	ret, specificReturn := fake.authorizationV1beta1ReturnsOnCall[len(fake.authorizationV1beta1ArgsForCall)]
@@ -1476,7 +1540,7 @@ func (fake *K8sInterface) CertificatesV1ReturnsOnCall(i int, result1 v1f.Certifi
 	}{result1}
 }
 
-func (fake *K8sInterface) CertificatesV1alpha1() v1alpha1b.CertificatesV1alpha1Interface {
+func (fake *K8sInterface) CertificatesV1alpha1() v1alpha1c.CertificatesV1alpha1Interface {
 	fake.certificatesV1alpha1Mutex.Lock()
 	ret, specificReturn := fake.certificatesV1alpha1ReturnsOnCall[len(fake.certificatesV1alpha1ArgsForCall)]
 	fake.certificatesV1alpha1ArgsForCall = append(fake.certificatesV1alpha1ArgsForCall, struct {
@@ -1500,32 +1564,32 @@ func (fake *K8sInterface) CertificatesV1alpha1CallCount() int {
 	return len(fake.certificatesV1alpha1ArgsForCall)
 }
 
-func (fake *K8sInterface) CertificatesV1alpha1Calls(stub func() v1alpha1b.CertificatesV1alpha1Interface) {
+func (fake *K8sInterface) CertificatesV1alpha1Calls(stub func() v1alpha1c.CertificatesV1alpha1Interface) {
 	fake.certificatesV1alpha1Mutex.Lock()
 	defer fake.certificatesV1alpha1Mutex.Unlock()
 	fake.CertificatesV1alpha1Stub = stub
 }
 
-func (fake *K8sInterface) CertificatesV1alpha1Returns(result1 v1alpha1b.CertificatesV1alpha1Interface) {
+func (fake *K8sInterface) CertificatesV1alpha1Returns(result1 v1alpha1c.CertificatesV1alpha1Interface) {
 	fake.certificatesV1alpha1Mutex.Lock()
 	defer fake.certificatesV1alpha1Mutex.Unlock()
 	fake.CertificatesV1alpha1Stub = nil
 	fake.certificatesV1alpha1Returns = struct {
-		result1 v1alpha1b.CertificatesV1alpha1Interface
+		result1 v1alpha1c.CertificatesV1alpha1Interface
 	}{result1}
 }
 
-func (fake *K8sInterface) CertificatesV1alpha1ReturnsOnCall(i int, result1 v1alpha1b.CertificatesV1alpha1Interface) {
+func (fake *K8sInterface) CertificatesV1alpha1ReturnsOnCall(i int, result1 v1alpha1c.CertificatesV1alpha1Interface) {
 	fake.certificatesV1alpha1Mutex.Lock()
 	defer fake.certificatesV1alpha1Mutex.Unlock()
 	fake.CertificatesV1alpha1Stub = nil
 	if fake.certificatesV1alpha1ReturnsOnCall == nil {
 		fake.certificatesV1alpha1ReturnsOnCall = make(map[int]struct {
-			result1 v1alpha1b.CertificatesV1alpha1Interface
+			result1 v1alpha1c.CertificatesV1alpha1Interface
 		})
 	}
 	fake.certificatesV1alpha1ReturnsOnCall[i] = struct {
-		result1 v1alpha1b.CertificatesV1alpha1Interface
+		result1 v1alpha1c.CertificatesV1alpha1Interface
 	}{result1}
 }
 
@@ -2324,7 +2388,7 @@ func (fake *K8sInterface) FlowcontrolV1beta3ReturnsOnCall(i int, result1 v1beta3
 	}{result1}
 }
 
-func (fake *K8sInterface) InternalV1alpha1() v1alpha1c.InternalV1alpha1Interface {
+func (fake *K8sInterface) InternalV1alpha1() v1alpha1d.InternalV1alpha1Interface {
 	fake.internalV1alpha1Mutex.Lock()
 	ret, specificReturn := fake.internalV1alpha1ReturnsOnCall[len(fake.internalV1alpha1ArgsForCall)]
 	fake.internalV1alpha1ArgsForCall = append(fake.internalV1alpha1ArgsForCall, struct {
@@ -2348,36 +2412,36 @@ func (fake *K8sInterface) InternalV1alpha1CallCount() int {
 	return len(fake.internalV1alpha1ArgsForCall)
 }
 
-func (fake *K8sInterface) InternalV1alpha1Calls(stub func() v1alpha1c.InternalV1alpha1Interface) {
+func (fake *K8sInterface) InternalV1alpha1Calls(stub func() v1alpha1d.InternalV1alpha1Interface) {
 	fake.internalV1alpha1Mutex.Lock()
 	defer fake.internalV1alpha1Mutex.Unlock()
 	fake.InternalV1alpha1Stub = stub
 }
 
-func (fake *K8sInterface) InternalV1alpha1Returns(result1 v1alpha1c.InternalV1alpha1Interface) {
+func (fake *K8sInterface) InternalV1alpha1Returns(result1 v1alpha1d.InternalV1alpha1Interface) {
 	fake.internalV1alpha1Mutex.Lock()
 	defer fake.internalV1alpha1Mutex.Unlock()
 	fake.InternalV1alpha1Stub = nil
 	fake.internalV1alpha1Returns = struct {
-		result1 v1alpha1c.InternalV1alpha1Interface
+		result1 v1alpha1d.InternalV1alpha1Interface
 	}{result1}
 }
 
-func (fake *K8sInterface) InternalV1alpha1ReturnsOnCall(i int, result1 v1alpha1c.InternalV1alpha1Interface) {
+func (fake *K8sInterface) InternalV1alpha1ReturnsOnCall(i int, result1 v1alpha1d.InternalV1alpha1Interface) {
 	fake.internalV1alpha1Mutex.Lock()
 	defer fake.internalV1alpha1Mutex.Unlock()
 	fake.InternalV1alpha1Stub = nil
 	if fake.internalV1alpha1ReturnsOnCall == nil {
 		fake.internalV1alpha1ReturnsOnCall = make(map[int]struct {
-			result1 v1alpha1c.InternalV1alpha1Interface
+			result1 v1alpha1d.InternalV1alpha1Interface
 		})
 	}
 	fake.internalV1alpha1ReturnsOnCall[i] = struct {
-		result1 v1alpha1c.InternalV1alpha1Interface
+		result1 v1alpha1d.InternalV1alpha1Interface
 	}{result1}
 }
 
-func (fake *K8sInterface) LifecycleV1alpha1() v1alpha1d.LifecycleV1alpha1Interface {
+func (fake *K8sInterface) LifecycleV1alpha1() v1alpha1e.LifecycleV1alpha1Interface {
 	fake.lifecycleV1alpha1Mutex.Lock()
 	ret, specificReturn := fake.lifecycleV1alpha1ReturnsOnCall[len(fake.lifecycleV1alpha1ArgsForCall)]
 	fake.lifecycleV1alpha1ArgsForCall = append(fake.lifecycleV1alpha1ArgsForCall, struct {
@@ -2401,32 +2465,32 @@ func (fake *K8sInterface) LifecycleV1alpha1CallCount() int {
 	return len(fake.lifecycleV1alpha1ArgsForCall)
 }
 
-func (fake *K8sInterface) LifecycleV1alpha1Calls(stub func() v1alpha1d.LifecycleV1alpha1Interface) {
+func (fake *K8sInterface) LifecycleV1alpha1Calls(stub func() v1alpha1e.LifecycleV1alpha1Interface) {
 	fake.lifecycleV1alpha1Mutex.Lock()
 	defer fake.lifecycleV1alpha1Mutex.Unlock()
 	fake.LifecycleV1alpha1Stub = stub
 }
 
-func (fake *K8sInterface) LifecycleV1alpha1Returns(result1 v1alpha1d.LifecycleV1alpha1Interface) {
+func (fake *K8sInterface) LifecycleV1alpha1Returns(result1 v1alpha1e.LifecycleV1alpha1Interface) {
 	fake.lifecycleV1alpha1Mutex.Lock()
 	defer fake.lifecycleV1alpha1Mutex.Unlock()
 	fake.LifecycleV1alpha1Stub = nil
 	fake.lifecycleV1alpha1Returns = struct {
-		result1 v1alpha1d.LifecycleV1alpha1Interface
+		result1 v1alpha1e.LifecycleV1alpha1Interface
 	}{result1}
 }
 
-func (fake *K8sInterface) LifecycleV1alpha1ReturnsOnCall(i int, result1 v1alpha1d.LifecycleV1alpha1Interface) {
+func (fake *K8sInterface) LifecycleV1alpha1ReturnsOnCall(i int, result1 v1alpha1e.LifecycleV1alpha1Interface) {
 	fake.lifecycleV1alpha1Mutex.Lock()
 	defer fake.lifecycleV1alpha1Mutex.Unlock()
 	fake.LifecycleV1alpha1Stub = nil
 	if fake.lifecycleV1alpha1ReturnsOnCall == nil {
 		fake.lifecycleV1alpha1ReturnsOnCall = make(map[int]struct {
-			result1 v1alpha1d.LifecycleV1alpha1Interface
+			result1 v1alpha1e.LifecycleV1alpha1Interface
 		})
 	}
 	fake.lifecycleV1alpha1ReturnsOnCall[i] = struct {
-		result1 v1alpha1d.LifecycleV1alpha1Interface
+		result1 v1alpha1e.LifecycleV1alpha1Interface
 	}{result1}
 }
 
@@ -2589,7 +2653,7 @@ func (fake *K8sInterface) NodeV1ReturnsOnCall(i int, result1 v1m.NodeV1Interface
 	}{result1}
 }
 
-func (fake *K8sInterface) NodeV1alpha1() v1alpha1e.NodeV1alpha1Interface {
+func (fake *K8sInterface) NodeV1alpha1() v1alpha1f.NodeV1alpha1Interface {
 	fake.nodeV1alpha1Mutex.Lock()
 	ret, specificReturn := fake.nodeV1alpha1ReturnsOnCall[len(fake.nodeV1alpha1ArgsForCall)]
 	fake.nodeV1alpha1ArgsForCall = append(fake.nodeV1alpha1ArgsForCall, struct {
@@ -2613,32 +2677,32 @@ func (fake *K8sInterface) NodeV1alpha1CallCount() int {
 	return len(fake.nodeV1alpha1ArgsForCall)
 }
 
-func (fake *K8sInterface) NodeV1alpha1Calls(stub func() v1alpha1e.NodeV1alpha1Interface) {
+func (fake *K8sInterface) NodeV1alpha1Calls(stub func() v1alpha1f.NodeV1alpha1Interface) {
 	fake.nodeV1alpha1Mutex.Lock()
 	defer fake.nodeV1alpha1Mutex.Unlock()
 	fake.NodeV1alpha1Stub = stub
 }
 
-func (fake *K8sInterface) NodeV1alpha1Returns(result1 v1alpha1e.NodeV1alpha1Interface) {
+func (fake *K8sInterface) NodeV1alpha1Returns(result1 v1alpha1f.NodeV1alpha1Interface) {
 	fake.nodeV1alpha1Mutex.Lock()
 	defer fake.nodeV1alpha1Mutex.Unlock()
 	fake.NodeV1alpha1Stub = nil
 	fake.nodeV1alpha1Returns = struct {
-		result1 v1alpha1e.NodeV1alpha1Interface
+		result1 v1alpha1f.NodeV1alpha1Interface
 	}{result1}
 }
 
-func (fake *K8sInterface) NodeV1alpha1ReturnsOnCall(i int, result1 v1alpha1e.NodeV1alpha1Interface) {
+func (fake *K8sInterface) NodeV1alpha1ReturnsOnCall(i int, result1 v1alpha1f.NodeV1alpha1Interface) {
 	fake.nodeV1alpha1Mutex.Lock()
 	defer fake.nodeV1alpha1Mutex.Unlock()
 	fake.NodeV1alpha1Stub = nil
 	if fake.nodeV1alpha1ReturnsOnCall == nil {
 		fake.nodeV1alpha1ReturnsOnCall = make(map[int]struct {
-			result1 v1alpha1e.NodeV1alpha1Interface
+			result1 v1alpha1f.NodeV1alpha1Interface
 		})
 	}
 	fake.nodeV1alpha1ReturnsOnCall[i] = struct {
-		result1 v1alpha1e.NodeV1alpha1Interface
+		result1 v1alpha1f.NodeV1alpha1Interface
 	}{result1}
 }
 
@@ -2854,7 +2918,7 @@ func (fake *K8sInterface) RbacV1ReturnsOnCall(i int, result1 v1o.RbacV1Interface
 	}{result1}
 }
 
-func (fake *K8sInterface) RbacV1alpha1() v1alpha1f.RbacV1alpha1Interface {
+func (fake *K8sInterface) RbacV1alpha1() v1alpha1g.RbacV1alpha1Interface {
 	fake.rbacV1alpha1Mutex.Lock()
 	ret, specificReturn := fake.rbacV1alpha1ReturnsOnCall[len(fake.rbacV1alpha1ArgsForCall)]
 	fake.rbacV1alpha1ArgsForCall = append(fake.rbacV1alpha1ArgsForCall, struct {
@@ -2878,32 +2942,32 @@ func (fake *K8sInterface) RbacV1alpha1CallCount() int {
 	return len(fake.rbacV1alpha1ArgsForCall)
 }
 
-func (fake *K8sInterface) RbacV1alpha1Calls(stub func() v1alpha1f.RbacV1alpha1Interface) {
+func (fake *K8sInterface) RbacV1alpha1Calls(stub func() v1alpha1g.RbacV1alpha1Interface) {
 	fake.rbacV1alpha1Mutex.Lock()
 	defer fake.rbacV1alpha1Mutex.Unlock()
 	fake.RbacV1alpha1Stub = stub
 }
 
-func (fake *K8sInterface) RbacV1alpha1Returns(result1 v1alpha1f.RbacV1alpha1Interface) {
+func (fake *K8sInterface) RbacV1alpha1Returns(result1 v1alpha1g.RbacV1alpha1Interface) {
 	fake.rbacV1alpha1Mutex.Lock()
 	defer fake.rbacV1alpha1Mutex.Unlock()
 	fake.RbacV1alpha1Stub = nil
 	fake.rbacV1alpha1Returns = struct {
-		result1 v1alpha1f.RbacV1alpha1Interface
+		result1 v1alpha1g.RbacV1alpha1Interface
 	}{result1}
 }
 
-func (fake *K8sInterface) RbacV1alpha1ReturnsOnCall(i int, result1 v1alpha1f.RbacV1alpha1Interface) {
+func (fake *K8sInterface) RbacV1alpha1ReturnsOnCall(i int, result1 v1alpha1g.RbacV1alpha1Interface) {
 	fake.rbacV1alpha1Mutex.Lock()
 	defer fake.rbacV1alpha1Mutex.Unlock()
 	fake.RbacV1alpha1Stub = nil
 	if fake.rbacV1alpha1ReturnsOnCall == nil {
 		fake.rbacV1alpha1ReturnsOnCall = make(map[int]struct {
-			result1 v1alpha1f.RbacV1alpha1Interface
+			result1 v1alpha1g.RbacV1alpha1Interface
 		})
 	}
 	fake.rbacV1alpha1ReturnsOnCall[i] = struct {
-		result1 v1alpha1f.RbacV1alpha1Interface
+		result1 v1alpha1g.RbacV1alpha1Interface
 	}{result1}
 }
 
@@ -3384,7 +3448,7 @@ func (fake *K8sInterface) StorageV1ReturnsOnCall(i int, result1 v1r.StorageV1Int
 	}{result1}
 }
 
-func (fake *K8sInterface) StorageV1alpha1() v1alpha1g.StorageV1alpha1Interface {
+func (fake *K8sInterface) StorageV1alpha1() v1alpha1h.StorageV1alpha1Interface {
 	fake.storageV1alpha1Mutex.Lock()
 	ret, specificReturn := fake.storageV1alpha1ReturnsOnCall[len(fake.storageV1alpha1ArgsForCall)]
 	fake.storageV1alpha1ArgsForCall = append(fake.storageV1alpha1ArgsForCall, struct {
@@ -3408,32 +3472,32 @@ func (fake *K8sInterface) StorageV1alpha1CallCount() int {
 	return len(fake.storageV1alpha1ArgsForCall)
 }
 
-func (fake *K8sInterface) StorageV1alpha1Calls(stub func() v1alpha1g.StorageV1alpha1Interface) {
+func (fake *K8sInterface) StorageV1alpha1Calls(stub func() v1alpha1h.StorageV1alpha1Interface) {
 	fake.storageV1alpha1Mutex.Lock()
 	defer fake.storageV1alpha1Mutex.Unlock()
 	fake.StorageV1alpha1Stub = stub
 }
 
-func (fake *K8sInterface) StorageV1alpha1Returns(result1 v1alpha1g.StorageV1alpha1Interface) {
+func (fake *K8sInterface) StorageV1alpha1Returns(result1 v1alpha1h.StorageV1alpha1Interface) {
 	fake.storageV1alpha1Mutex.Lock()
 	defer fake.storageV1alpha1Mutex.Unlock()
 	fake.StorageV1alpha1Stub = nil
 	fake.storageV1alpha1Returns = struct {
-		result1 v1alpha1g.StorageV1alpha1Interface
+		result1 v1alpha1h.StorageV1alpha1Interface
 	}{result1}
 }
 
-func (fake *K8sInterface) StorageV1alpha1ReturnsOnCall(i int, result1 v1alpha1g.StorageV1alpha1Interface) {
+func (fake *K8sInterface) StorageV1alpha1ReturnsOnCall(i int, result1 v1alpha1h.StorageV1alpha1Interface) {
 	fake.storageV1alpha1Mutex.Lock()
 	defer fake.storageV1alpha1Mutex.Unlock()
 	fake.StorageV1alpha1Stub = nil
 	if fake.storageV1alpha1ReturnsOnCall == nil {
 		fake.storageV1alpha1ReturnsOnCall = make(map[int]struct {
-			result1 v1alpha1g.StorageV1alpha1Interface
+			result1 v1alpha1h.StorageV1alpha1Interface
 		})
 	}
 	fake.storageV1alpha1ReturnsOnCall[i] = struct {
-		result1 v1alpha1g.StorageV1alpha1Interface
+		result1 v1alpha1h.StorageV1alpha1Interface
 	}{result1}
 }
 
